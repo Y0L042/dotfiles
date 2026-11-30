@@ -160,6 +160,11 @@ keybinds clear-defaults=true {
         }
     }
     shared_among "normal" "locked" {
+        // Native Windows zellij sends Ctrl+<symbol> to panes as the bare symbol
+        // (Ctrl+[ arrives as "["), so write the control byte ourselves.
+        bind "Ctrl [" { Write 27; }   // Esc
+        bind "Ctrl \\" { Write 28; }  // toggleterm's <C-\>, <C-\><C-n>
+        bind "Ctrl ]" { Write 29; }   // jump to tag/definition
         bind "Alt left" { MoveFocusOrTab "left"; }
         bind "Alt down" { MoveFocus "down"; }
         bind "Alt up" { MoveFocus "up"; }
@@ -181,6 +186,16 @@ keybinds clear-defaults=true {
         bind "Alt O" { MoveTab "right"; }
         bind "Alt p" { TogglePaneInGroup; }
         bind "Alt Shift p" { ToggleGroupMarking; }
+    }
+    // Scrolling: Alt+w/s = one line, Alt+Shift+w/s = one page.
+    // Without the kitty keyboard protocol (Windows Terminal), Alt+Shift+w arrives as
+    // ESC W, which zellij reads as "Alt W"; "Alt Shift w" covers kitty-protocol terminals.
+    // Alt+Shift+w needs ScienceSymbols.ahk to be excluded from Windows Terminal (#HotIf).
+    shared_among "normal" "locked" "scroll" "search" {
+        bind "Alt w" { ScrollUp; }
+        bind "Alt s" { ScrollDown; }
+        bind "Alt W" "Alt Shift w" { PageScrollUp; }
+        bind "Alt S" "Alt Shift s" { PageScrollDown; }
     }
     shared_except "locked" "renametab" "renamepane" {
         bind "Ctrl g" { SwitchToMode "locked"; }

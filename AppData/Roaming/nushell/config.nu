@@ -354,6 +354,10 @@ def unzip [archive: path] {
 }
 
 # --- zoxide ------------------------------------------------------------------
+# Never record these, so `z Projects` resolves to D:\Projects. Setting this
+# replaces zoxide's default exclusion of $HOME, so home is listed again.
+$env._ZO_EXCLUDE_DIRS = ([$nu.home-dir 'C:\Projects' 'C:\projects'] | str join (char esep))
+
 # A parent nu (e.g. one that launched zellij) passes __zoxide_hooked down as the
 # string "true", which the generated check below can't use as a boolean. The hook
 # itself lives in $env.config and isn't inherited, so clear it to register again.
